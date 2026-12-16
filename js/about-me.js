@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const socialBubble = document.createElement('div'); 
     socialBubble.className = 'social-bubble';
     socialBubble.innerHTML = `
-        <a href="https://www.linkedin.com/in/yocxany-chaves-gonzales-b3848025a" target="_blank" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/yocxany-chaves-gonzalez-b3848025a" target="_blank" aria-label="LinkedIn">
             <img src="img/logos/linkedin-icon-2.svg" alt="LinkedIn">
         </a>
         <a href="https://github.com/YocxanyChaves" target="_blank" aria-label="GitHub">

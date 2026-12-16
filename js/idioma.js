@@ -6,6 +6,8 @@
 
 window.idioma = (() => {
     const INGLES = {
+        'carga.texto': 'Loading',
+
         'menu.inicio': 'Home',
         'menu.presentacion': 'Meet me',
         'menu.tecnologias': 'Technologies',
