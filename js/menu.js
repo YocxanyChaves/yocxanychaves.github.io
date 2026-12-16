@@ -93,8 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // y la burbuja se mueve con su aviso "paginacambio"
             if (window.paginas && typeof window.paginas.activo === 'function' && window.paginas.activo()) return;
 
-            // Inicio sube hasta arriba del todo: en celular el correo 3D
-            // está encima del título y si no quedaba escondido
+            // Inicio (la galería) sube hasta arriba del todo
             if (link.dataset.seccion === 'inicio') {
                 evento.preventDefault();
                 window.scrollTo({ top: 0 });   // suave por el scroll-behavior del CSS

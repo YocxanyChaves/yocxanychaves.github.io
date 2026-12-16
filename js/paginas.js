@@ -281,6 +281,9 @@
         const escribiendo = evento.target.closest('input, textarea, select, [contenteditable="true"]');
         if (escribiendo) return;
 
+        // la barra espaciadora sobre un botón lo presiona, no cambia de página
+        if (evento.key === ' ' && evento.target.closest('button')) return;
+
         const teclas = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': evento.shiftKey ? -1 : 1 };
         const lateral = { ArrowRight: 1, ArrowLeft: -1 };
 

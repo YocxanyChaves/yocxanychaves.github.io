@@ -1,11 +1,11 @@
-// Tarjetas con profundidad (contacto y proyectos): con el mouse encima
+// Tarjetas con profundidad (contacto y galería de proyectos): con el mouse encima
 // se inclinan un poquito hacia el cursor y una luz suave lo sigue.
 // Solo en pantallas con mouse y si no se pidieron animaciones reducidas.
 
 (() => {
     const conMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
     const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const TARJETAS = '.form-container, .project';
+    const TARJETAS = '.form-container, .tarjeta';
     const INCLINACION = 6;      // grados máximos
 
     let activa = null;

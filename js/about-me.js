@@ -51,25 +51,35 @@ document.addEventListener('DOMContentLoaded', () => {
         aboutMeObserver.observe(aboutMeVisual);
     }
 
-    const profilePic = document.querySelector('.profile-pic');
+    const profilePic = document.querySelector('.foto-perfil');
     const socialBubble = document.createElement('div'); 
     socialBubble.className = 'social-bubble';
     socialBubble.innerHTML = `
         <a href="https://www.linkedin.com/in/yocxany-chaves-gonzales-b3848025a" target="_blank" aria-label="LinkedIn">
             <img src="img/logos/linkedin-icon-2.svg" alt="LinkedIn">
         </a>
-        <a href="https://github.com/Yocx2807" target="_blank" aria-label="GitHub">
+        <a href="https://github.com/YocxanyChaves" target="_blank" aria-label="GitHub">
             <img src="img/logos/github-icon-1.svg" alt="GitHub">
         </a>
-        <a href="https://discord.com/users/690732453962448906" target="_blank" aria-label="GitHub">
+        <a href="https://discord.com/users/690732453962448906" target="_blank" aria-label="Discord">
             <img src="img/logos/discord-6.svg" alt="Discord">
         </a>
         <button class="social-bubble-close">X</button>
     `;
 
+    // Al tocar la foto da una sola vuelta sobre su eje, como una moneda
+    function girarFoto() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        profilePic.animate(
+            [{ transform: 'perspective(800px) rotateY(0)' }, { transform: 'perspective(800px) rotateY(360deg)' }],
+            { duration: 900, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+        );
+    }
+
     if (profilePic) {
         profilePic.addEventListener('click', (event) => {
             event.stopPropagation();
+            girarFoto();
             if (socialBubble.classList.contains('show')) {
                 socialBubble.classList.remove('show');
             } else {
@@ -80,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.addEventListener('click', (event) => {
-        if (socialBubble.classList.contains('show') && !socialBubble.contains(event.target) && event.target !== profilePic) {
+        if (socialBubble.classList.contains('show') && !socialBubble.contains(event.target) && !profilePic.contains(event.target)) {
             socialBubble.classList.remove('show');
             socialBubble.remove(); // Remueve del DOM cuando se cierra
         }

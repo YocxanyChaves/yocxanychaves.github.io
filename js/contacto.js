@@ -21,9 +21,12 @@ form.addEventListener('submit', function(event) {
         .then(() => {
 
             formMessage.textContent =
-            `¡Gracias, ${name}! Tu mensaje ha sido enviado.`;
+            idioma.elegir({
+                es: `¡Gracias, ${name}! Tu mensaje ha sido enviado.`,
+                en: `Thank you, ${name}! Your message has been sent.`
+            });
 
-            formMessage.style.color = '#76ff03';
+            formMessage.style.color = 'var(--exito)';
 
             form.reset();
 
@@ -31,9 +34,9 @@ form.addEventListener('submit', function(event) {
         .catch((error) => {
 
             formMessage.textContent =
-            'Error al enviar el mensaje ❌';
+            idioma.elegir({ es: 'Error al enviar el mensaje ❌', en: 'The message could not be sent ❌' });
 
-            formMessage.style.color = '#ff5252';
+            formMessage.style.color = 'var(--error)';
 
             console.log(error);
 
@@ -42,9 +45,9 @@ form.addEventListener('submit', function(event) {
     } else {
 
         formMessage.textContent =
-        'Por favor, completa todos los campos.';
+        idioma.elegir({ es: 'Por favor, completa todos los campos.', en: 'Please fill in all the fields.' });
 
-        formMessage.style.color = '#ff5252';
+        formMessage.style.color = 'var(--error)';
 
     }
 

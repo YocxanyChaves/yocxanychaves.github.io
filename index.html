@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yocxany Chaves</title>
+    <title>Yocxany Chaves | Desarrolladora full stack</title>
+    <!-- Antes de pintar nada: el tema que la persona dejó escogido (js/ajustes.js) -->
+    <script>try { if (localStorage.getItem('tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}</script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -15,7 +17,7 @@
 
     <meta name="google-site-verification" content="PwNcXz-j2XMxBBsVZc53vC2zfBUb0NT8MLVyQ5dYr_g" />
 
-    <meta name="description" content="Yocxany Chaves González - Portafolio de estudiante de Informática Empresarial en la Universidad de Costa Rica. Proyectos de desarrollo web, bases de datos y programación.">
+    <meta name="description" content="Yocxany Chaves González, desarrolladora full stack en Costa Rica. Galería de proyectos: sitios web de marketing y microsistemas hechos a la medida.">
 
 <script type="application/ld+json">
     {
@@ -23,13 +25,13 @@
     "@type": "Person",
     "name": "Yocxany Chaves",
     "alternateName": "Yocxany Chaves G",
-    "url": "https://github.com/YocxanyChaves",
+    "url": "https://yocxanychaves.github.io/",
     "sameAs": [
         "https://www.linkedin.com/in/yocxany-chaves-gonzales-b3848025a",
         "https://github.com/YocxanyChaves"
     ],
-    "jobTitle": "Estudiante de Informática Empresarial",
-    "affiliation": {
+    "jobTitle": "Desarrolladora full stack",
+    "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "Universidad de Costa Rica"
     }
@@ -41,7 +43,7 @@
 <body>
 
     <canvas id="manchas"></canvas>
-    <div id="copy-message">¡Copiado!</div>
+    <div id="copy-message" data-i18n="correo.copiado">¡Copiado!</div>
 
     <script src="https://unpkg.com/three@0.124.0/build/three.min.js"></script>
     <script src="https://unpkg.com/three@0.124.0/examples/js/loaders/FontLoader.js"></script>
@@ -56,29 +58,45 @@
             <!-- Íconos de Lucide (lucide.dev, licencia ISC) como SVG inline -->
             <ul class="nav-center" id="menu-iconos">
                 <li class="burbuja" aria-hidden="true"></li>
-                <li><a href="#inicio" data-seccion="inicio" aria-label="Inicio" data-tooltip="Inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a></li>
-                <li><a href="#habilidades" data-seccion="habilidades" aria-label="Lenguajes" data-tooltip="Lenguajes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></a></li>
-                <li><a href="#sobre-mi" data-seccion="sobre-mi" aria-label="Sobre mí" data-tooltip="Sobre mí"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a></li>
-                <li><a href="#projects-section" data-seccion="projects-section" aria-label="Proyectos" data-tooltip="Proyectos"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></a></li>
-                <li><a href="#contacto" data-seccion="contacto" aria-label="Contacto" data-tooltip="Contacto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></li>
+                <li><a href="#inicio" data-seccion="inicio" aria-label="Inicio" data-tooltip="Inicio" data-i18n-attr="aria-label:menu.inicio,data-tooltip:menu.inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a></li>
+                <li><a href="#presentacion" data-seccion="presentacion" aria-label="Conóceme" data-tooltip="Conóceme" data-i18n-attr="aria-label:menu.presentacion,data-tooltip:menu.presentacion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></a></li>
+                <li><a href="#habilidades" data-seccion="habilidades" aria-label="Tecnologías" data-tooltip="Tecnologías" data-i18n-attr="aria-label:menu.tecnologias,data-tooltip:menu.tecnologias"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></a></li>
+                <li><a href="#sobre-mi" data-seccion="sobre-mi" aria-label="Sobre mí" data-tooltip="Sobre mí" data-i18n-attr="aria-label:menu.sobreMi,data-tooltip:menu.sobreMi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a></li>
+                <li><a href="#contacto" data-seccion="contacto" aria-label="Contacto" data-tooltip="Contacto" data-i18n-attr="aria-label:menu.contacto,data-tooltip:menu.contacto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></li>
             </ul>
 
             <div class="nav-right">
-                <div class="nav-right">
 
-                    <a href="https://www.linkedin.com/in/yocxany-chaves-gonzales-b3848025a" target="_blank">
-                        <img src="img/logos/linkedin.svg" alt="LinkedIn" class="social-icon">
-                    </a>
+                <a href="https://www.linkedin.com/in/yocxany-chaves-gonzales-b3848025a" target="_blank" rel="noopener">
+                    <img src="img/logos/linkedin.svg" alt="LinkedIn" class="social-icon">
+                </a>
 
-                    <a href="https://github.com/YocxanyChaves" target="_blank">
-                        <img src="img/logos/github.svg" alt="GitHub" class="social-icon">
-                    </a>
+                <a href="https://github.com/YocxanyChaves" target="_blank" rel="noopener">
+                    <img src="img/logos/github.svg" alt="GitHub" class="social-icon">
+                </a>
 
-                    <a href="assets/CV.pdf" target="_blank">
-                        <img src="img/logos/cv.svg" alt="CV" class="social-icon">
-                    </a>
+                <!-- Abre el CV en el idioma escogido (lo cambia js/idioma.js) -->
+                <a href="assets/cvs%20ES%20EN/CV_Yocxany_Chaves_ES.pdf" id="enlace-cv" target="_blank" rel="noopener">
+                    <img src="img/logos/cv.svg" alt="CV" class="social-icon">
+                </a>
 
+                <!-- Tuerquita: tema claro/oscuro e idioma (js/ajustes.js) -->
+                <div class="ajustes">
+                    <button type="button" class="ajustes-boton" aria-label="Ajustes" aria-expanded="false" aria-controls="ajustes-panel" data-i18n-attr="aria-label:ajustes.titulo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    <div class="ajustes-panel" id="ajustes-panel" hidden>
+                        <p id="ajustes-tema" data-i18n="ajustes.tema">Tema</p>
+                        <div class="ajustes-opciones" role="group" aria-labelledby="ajustes-tema">
+                                <button type="button" data-poner-tema="oscuro" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span data-i18n="ajustes.oscuro">Oscuro</span></button>
+                                <button type="button" data-poner-tema="claro" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span data-i18n="ajustes.claro">Claro</span></button>
+                        </div>
+                        <p id="ajustes-idioma" data-i18n="ajustes.idioma">Idioma</p>
+                        <div class="ajustes-opciones" role="group" aria-labelledby="ajustes-idioma">
+                                <button type="button" data-poner-idioma="es" aria-pressed="false"><span lang="es">Español</span></button>
+                                <button type="button" data-poner-idioma="en" aria-pressed="false"><span lang="en">English</span></button>
+                        </div>
+                    </div>
                 </div>
+
             </div>
 
         </nav>
@@ -88,159 +106,251 @@
     <main id="paginas">
     <div class="carril">
 
-    <div id="inicio" class="pagina">
-        <div id="canvas-texto-3d"><span id="hover-message">Copiar correo!</span></div>
-        <div id="sidebar">
+    <!-- Lo primero que se ve: la galería de proyectos. Para agregar uno se copia
+         una tarjeta, se pone su foto (960x600) en img/proyectos y su traducción en js/idioma.js -->
+    <section id="inicio" class="pagina">
+        <div class="galeria-cabecera">
+            <h2 data-i18n="galeria.titulo">Mis proyectos</h2>
+            <p data-i18n="galeria.intro">Sitios web, sistemas y juegos que he diseñado y programado. Escoge uno y entra a explorarlo.</p>
+        </div>
 
-            <h1>
-                Informática Empresarial
-            </h1>
+        <div class="galeria-grupo">
+            <h3 data-i18n="galeria.marketing">Sitios web de marketing</h3>
+            <p class="galeria-nota" data-i18n="galeria.marketingNota">Páginas que presentan un negocio y convierten visitas en clientes.</p>
+            <div class="galeria-tarjetas">
+                <a class="tarjeta" href="https://yocxanychaves.github.io/Crystal-View-Property-Management/" target="_blank" rel="noopener">
+                    <span class="tarjeta-foto"><img src="img/proyectos/crystal-view.webp" alt="" width="960" height="600"></span>
+                    <span class="tarjeta-texto">
+                        <strong class="tarjeta-titulo" data-i18n="proyecto.crystal-view.titulo">Crystal View</strong>
+                        <span class="tarjeta-descripcion" data-i18n="proyecto.crystal-view.texto">Sitio para una empresa que administra propiedades en San Ramón: se entra por una ventana animada, presenta los servicios y lleva directo a pedir una cotización.</span>
+                        <span class="tarjeta-pie">
+                            <span class="tarjeta-tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></span>
+                            <span class="tarjeta-ir"><span data-i18n="galeria.ver">Ver proyecto</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                        </span>
+                    </span>
+                </a>
+                <a class="tarjeta" href="https://teacherpri-web.yellow-firefly-59c8.workers.dev/" target="_blank" rel="noopener">
+                    <span class="tarjeta-foto"><img src="img/proyectos/teacher-pri.webp" alt="" width="960" height="600"></span>
+                    <span class="tarjeta-texto">
+                        <strong class="tarjeta-titulo" data-i18n="proyecto.teacher-pri.titulo">Teacher Pri</strong>
+                        <span class="tarjeta-descripcion" data-i18n="proyecto.teacher-pri.texto">Sitio de un kínder y centro de neurodesarrollo: explica los grupos por edad y la admisión, y facilita que las familias agenden una visita.</span>
+                        <span class="tarjeta-pie">
+                            <span class="tarjeta-tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GoHighLevel</span></span>
+                            <span class="tarjeta-ir"><span data-i18n="galeria.ver">Ver proyecto</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                        </span>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <div class="galeria-grupo">
+            <h3 data-i18n="galeria.sistemas">Microsistemas</h3>
+            <p class="galeria-nota" data-i18n="galeria.sistemasNota">Herramientas a la medida que resuelven una tarea concreta.</p>
+            <div class="galeria-tarjetas">
+                <a class="tarjeta" href="https://taller-gigante.vercel.app/login?demo" target="_blank" rel="noopener">
+                    <span class="tarjeta-foto"><img src="img/proyectos/taller-gigante.webp" alt="" width="960" height="600" loading="lazy"></span>
+                    <span class="tarjeta-texto">
+                        <strong class="tarjeta-titulo" data-i18n="proyecto.taller-gigante.titulo">Taller Mecánico Gigante</strong>
+                        <span class="tarjeta-descripcion" data-i18n="proyecto.taller-gigante.texto">Sistema para un taller real: recibe carros, sigue cada reparación y controla los cobros. Cada cliente puede ver cómo va su carro. La demo ya trae el usuario puesto: solo toca Entrar.</span>
+                        <span class="tarjeta-pie">
+                            <span class="tarjeta-tecnologias"><span>React</span><span>Tailwind CSS</span><span>Supabase</span></span>
+                            <span class="tarjeta-ir"><span data-i18n="galeria.ver">Ver proyecto</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                        </span>
+                    </span>
+                </a>
+                <a class="tarjeta" href="https://meraki-rg.github.io/Matricula-Meraki/" target="_blank" rel="noopener">
+                    <span class="tarjeta-foto"><img src="img/proyectos/meraki.webp" alt="" width="960" height="600" loading="lazy"></span>
+                    <span class="tarjeta-texto">
+                        <strong class="tarjeta-titulo" data-i18n="proyecto.meraki.titulo">Matrícula Meraki</strong>
+                        <span class="tarjeta-descripcion" data-i18n="proyecto.meraki.texto">Matrícula en línea para una academia de gimnasia rítmica: la familia escoge sede, modalidad y horario, y la academia recibe todo ordenado.</span>
+                        <span class="tarjeta-pie">
+                            <span class="tarjeta-tecnologias"><span>JavaScript</span><span>Supabase</span></span>
+                            <span class="tarjeta-ir"><span data-i18n="galeria.ver">Ver proyecto</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                        </span>
+                    </span>
+                </a>
+                <a class="tarjeta" href="https://gestiondecitasfront.onrender.com" target="_blank" rel="noopener">
+                    <span class="tarjeta-foto"><img src="img/proyectos/citas-medicas.webp" alt="" width="960" height="600" loading="lazy"></span>
+                    <span class="tarjeta-texto">
+                        <strong class="tarjeta-titulo" data-i18n="proyecto.citas-medicas.titulo">Gestión de citas médicas</strong>
+                        <span class="tarjeta-descripcion" data-i18n="proyecto.citas-medicas.texto">Reserva de citas en línea con calendario de disponibilidad, confirmación automática por correo y portal administrativo.</span>
+                        <span class="tarjeta-pie">
+                            <span class="tarjeta-tecnologias"><span>C#</span><span>ASP.NET Core</span><span>SQL Server</span><span>React</span></span>
+                            <span class="tarjeta-ir"><span data-i18n="galeria.ver">Ver proyecto</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                        </span>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <div class="galeria-grupo">
+            <h3 data-i18n="galeria.juegos">Juegos</h3>
+            <p class="galeria-nota" data-i18n="galeria.juegosNota">Proyectos para entretenerse y aprender algo en el camino.</p>
+            <div class="galeria-tarjetas">
+                <a class="tarjeta" href="https://yocxanychaves.github.io/conociendo-costa-rica/" target="_blank" rel="noopener">
+                    <span class="tarjeta-foto"><img src="img/proyectos/conociendo-costa-rica.webp" alt="" width="960" height="600" loading="lazy"></span>
+                    <span class="tarjeta-texto">
+                        <strong class="tarjeta-titulo" data-i18n="proyecto.conociendo-costa-rica.titulo">Conociendo Costa Rica</strong>
+                        <span class="tarjeta-descripcion" data-i18n="proyecto.conociendo-costa-rica.texto">Mapa interactivo de los 83 cantones para pintar los lugares que ya visitaste y descubrir cuáles te faltan.</span>
+                        <span class="tarjeta-pie">
+                            <span class="tarjeta-tecnologias"><span>JavaScript</span><span>Leaflet</span><span>GeoJSON</span></span>
+                            <span class="tarjeta-ir"><span data-i18n="galeria.ver">Ver proyecto</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                        </span>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <a href="#presentacion" class="btn-contact galeria-conoceme" data-i18n="galeria.conoceme">Conoce quién los hizo</a>
+    </section>
+
+
+    <div id="presentacion" class="pagina">
+        <div id="canvas-texto-3d"><span id="hover-message" data-i18n="correo.copiar">¡Copiar correo!</span></div>
+        <div id="sidebar">
+            <h1>Yocxany Chaves González</h1>
         </div>
     </div>
 
 
     <section id="habilidades" class="pagina">
-        <h2>Lenguajes conocidos</h2>
-        <div class="skills-grid">
-            <div class="skill-item" data-lang="csharp">
-                <img src="img/logos/csharp.svg" alt="Logo C#">
-            </div>
-            <div class="skill-item" data-lang="cpp">
-                <img src="img/logos/cmas.svg" alt="Logo C++">
-            </div>
-            <div class="skill-item" data-lang="dotnet">
-                <img src="img/logos/net.svg" alt="Logo .NET">
-            </div>
-            <div class="skill-item" data-lang="htmlcss">
-                <img src="img/logos/html.svg" alt="Logo HTML & CSS">
-            </div>
-            <div class="skill-item" data-lang="javascript">
-                <img src="img/logos/js.svg" alt="Logo JavaScript">
-            </div>
-            <div class="skill-item" data-lang="SQL">
-                <img src="img/logos/microsoft-sql-server-1.svg" alt="Logo SQL">
-            </div>
-            <div class="skill-item" data-lang="bootstrap">
-                <img src="img/logos/bootstrap.svg" alt="Logo Bootstrap">
-            </div>
-            <div class="skill-item" data-lang="cisco">
-                <img src="img/logos/cisco-2.svg" alt="Logo Cisco">
-            </div>
-            </div>
+        <h2 data-i18n="tec.titulo">Tecnologías</h2>
 
+        <h3 data-i18n="tec.lenguajes">Lenguajes y frameworks</h3>
+        <div class="skills-grid">
+            <button type="button" class="skill-item" data-lang="csharp">
+                <img src="img/logos/csharp.svg" alt="">
+                <span class="skill-name">C#</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="cpp">
+                <img src="img/logos/cmas.svg" alt="">
+                <span class="skill-name">C++</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="dotnet">
+                <img src="img/logos/net.svg" alt="">
+                <span class="skill-name">.NET</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="htmlcss">
+                <img src="img/logos/html.svg" alt="">
+                <span class="skill-name" data-i18n="tec.htmlcss">HTML y CSS</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="javascript">
+                <img src="img/logos/javascript.svg" alt="">
+                <span class="skill-name">JavaScript</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="react">
+                <img src="img/logos/react.svg" alt="">
+                <span class="skill-name">React</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="bootstrap">
+                <img src="img/logos/bootstrap.svg" alt="">
+                <span class="skill-name">Bootstrap</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="SQL">
+                <img src="img/logos/microsoft-sql-server-1.svg" alt="">
+                <span class="skill-name">SQL Server</span>
+            </button>
+        </div>
+
+        <h3 data-i18n="tec.plataformas">Plataformas y herramientas</h3>
+        <div class="skills-grid">
+            <button type="button" class="skill-item" data-lang="moodle">
+                <img src="img/logos/moodle.svg" alt="">
+                <span class="skill-name">Moodle</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="gohighlevel">
+                <img src="img/logos/gohighlevel.svg" alt="">
+                <span class="skill-name">GoHighLevel</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="wordpress">
+                <img src="img/logos/wordpress.svg" alt="">
+                <span class="skill-name">WordPress</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="supabase">
+                <img src="img/logos/supabase.svg" alt="">
+                <span class="skill-name">Supabase</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="powerbi">
+                <img src="img/logos/powerbi.svg" alt="">
+                <span class="skill-name">Power BI</span>
+            </button>
+            <button type="button" class="skill-item" data-lang="cisco">
+                <img src="img/logos/cisco-2.svg" alt="">
+                <span class="skill-name">Cisco</span>
+            </button>
+        </div>
     </section>
 
 
     <section id="sobre-mi" class="pagina">
-        <h2>Sobre mí</h2>
+        <h2 data-i18n="sobre.titulo">Sobre mí</h2>
         <div class="about-me-container">
             <div class="about-me-content">
                 <div class="intro-paragraph">
-                    <p>
-                        Soy Yocxany Chaves González, estudiante de último año de Informática Empresarial 
-                        en la Universidad de Costa Rica, con una formación orientada al desarrollo de soluciones 
-                        tecnológicas y al aprendizaje constante.
-                    </p>
+                    <p data-i18n="sobre.p1">Soy Yocxany Chaves González, desarrolladora <span class="highlight-text">full stack</span>.
+                        Terminé la carrera de Informática Empresarial en la Universidad de Costa Rica y me dedico a crear soluciones
+                        completas: desde la base de datos hasta la pantalla que usa la gente.</p>
                 </div>
                 <div class="skills-overview">
-                    <p>
-                        A lo largo de mi carrera he trabajado con distintas tecnologías y áreas de la informática, 
-                        incluyendo desarrollo web, programación orientada a objetos, bases de datos, redes y desarrollo 
-                        de aplicaciones utilizando herramientas como 
-                        <span class="highlight-text">C#, C++, .NET, HTML, CSS, JavaScript,</span> así como sólidos conocimientos en
-                        <span class="highlight-text">bases de datos y redes.</span>
-                    </p>
+                    <p data-i18n="sobre.p2">Diseño bases de datos en SQL Server y Supabase, construyo APIs con
+                        <span class="highlight-text">C# y .NET</span> e interfaces con <span class="highlight-text">React y JavaScript</span>.
+                        También hago sitios web de marketing y administro plataformas como
+                        <span class="highlight-text">Moodle, WordPress y GoHighLevel</span>.</p>
                 </div>
                 <div class="values-statement">
-                    <p>
-                        Me considero una persona altamente comprometida, proactiva y con gran capacidad de adaptación. 
-                        Disfruto enfrentar nuevos retos, aprender tecnologías diferentes y desenvolverme en entornos 
-                        donde pueda crecer tanto técnica como profesionalmente.
+                    <p data-i18n="sobre.p3">Me gusta entender primero el problema y después programar. Aprendo rápido, me adapto a
+                        tecnologías nuevas y cuido los detalles para que cada proyecto sea fácil de usar.</p>
                 </div>
                 <div class="call-to-action">
-                    <p>Tengo una fuerte orientación al trabajo bien hecho y a la mejora continua. 
-                        Mi objetivo es desarrollarme como una profesional integral dentro del área tecnológica, 
-                        aportando soluciones de calidad y asumiendo cada proyecto con responsabilidad, disciplina y dedicación.</p>
-                    <a href="#contacto" class="btn-contact">Conecta conmigo</a>
+                    <a href="#contacto" class="btn-contact" data-i18n="sobre.boton">Conecta conmigo</a>
                 </div>
             </div>
 
             <div class="about-me-visual">
-                <img src="img/png/CLICK HERE.png" alt="Foto de Yocxany Chaves" class="profile-pic">
-                </div>
+                <button type="button" class="foto-perfil" aria-label="Ver mis redes" data-i18n-attr="aria-label:sobre.foto">
+                    <img src="img/yocxany.webp" alt="Foto de Yocxany Chaves" class="profile-pic" width="640" height="640">
+                </button>
+            </div>
         </div>
     </section>
 
-
-    <section id="projects-section" class="pagina">
-        <h2>Mis Proyectos</h2>
-        <div class="carousel-window">
-            <div class="projects-container">
-                <div class="project">
-                    <a href="https://gestiondecitasfront.onrender.com" target="_blank"><img src="img/png/AnalisisDatos.png" alt="Imagen del Proyecto 1"></a>
-                    <h3>Proyecto de Gestión de Proyectos</h3>
-                    <p>Descripción breve del proyecto 2.</p>
-                </div>
-                <div class="project">
-                    <a href="https://taller-gigante.vercel.app" target="_blank"><img src="img/png/BD.png" alt="Imagen del Proyecto 2"></a>
-                    <h3>Taller Mecánico Gigante</h3>
-                    <p>Sistema web para la gestión de un taller mecánico real, pensado para usarse en tablet: registro de clientes y vehículos, órdenes de 
-                        trabajo paso a paso, avisos a clientes por WhatsApp y un panel con lo cobrado, lo pendiente y la ganancia. Desarrollado con React, 
-                        Vite y Tailwind CSS en el frontend, Supabase (PostgreSQL) como base de datos y backend, y desplegado en Vercel.</p>
-                </div>
-                <div class="project">
-                    <a href="https://yocxanychaves.github.io/conociendo-costa-rica/" target="_blank"><img src="img/png/Lenguajes.png" alt="Conociendo Costa Rica"></a>
-                    <h3>Conociendo Costa Rica</h3>
-                    <p>Mapa interactivo de los 83 cantones de Costa Rica para registrar los lugares que ya has visitado y descubrir cuáles te faltan. Hecho con HTML, 
-                        CSS y JavaScript, usando Leaflet y datos geográficos reales (GeoJSON).</p>
-                </div>
-                </div>
-        </div>
-
-        <!-- Navegador del carrusel: flechas y un puntito por proyecto (js/carrusel.js) -->
-        <div class="proyectos-nav">
-            <button type="button" class="proyectos-flecha" data-direccion="-1" aria-label="Proyecto anterior"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-            <div class="proyectos-puntos" aria-label="Elegir proyecto"></div>
-            <button type="button" class="proyectos-flecha" data-direccion="1" aria-label="Proyecto siguiente"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-    </section>
 
     <section id="contacto" class="pagina">
         <div class="neon-border">
             <div class="form-container">
-                <h2>Contáctame</h2>
-                <p class="form-subtitulo">¿Tienes una idea, un proyecto o una propuesta? Escríbeme y te respondo pronto.</p>
+                <h2 data-i18n="contacto.titulo">Contáctame</h2>
+                <p class="form-subtitulo" data-i18n="contacto.subtitulo">¿Tienes una idea, un proyecto o una propuesta? Escríbeme y te respondo pronto.</p>
 
                 <form id="contactForm">
 
                     <div class="form-fila">
                         <div class="input-group">
-                            <label for="name">Nombre Completo</label>
+                            <label for="name" data-i18n="contacto.nombre">Nombre Completo</label>
                             <div class="campo">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                                <input type="text" id="name" name="name" placeholder="¿Cómo te llamas?" autocomplete="name" required>
+                                <input type="text" id="name" name="name" placeholder="¿Cómo te llamas?" data-i18n-attr="placeholder:contacto.nombreEj" autocomplete="name" required>
                             </div>
                         </div>
 
                         <div class="input-group">
-                            <label for="email">Correo Electrónico</label>
+                            <label for="email" data-i18n="contacto.correo">Correo Electrónico</label>
                             <div class="campo">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+                                <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" data-i18n-attr="placeholder:contacto.correoEj" autocomplete="email" required>
                             </div>
                         </div>
                     </div>
 
                     <div class="input-group">
-                        <label for="message">Tu Mensaje</label>
+                        <label for="message" data-i18n="contacto.mensaje">Tu Mensaje</label>
                         <div class="campo campo-mensaje">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                            <textarea id="message" name="message" placeholder="Cuéntame en qué te puedo ayudar..." required></textarea>
+                            <textarea id="message" name="message" placeholder="Cuéntame en qué te puedo ayudar..." data-i18n-attr="placeholder:contacto.mensajeEj" required></textarea>
                         </div>
                     </div>
 
                     <button type="submit" class="submit-btn">
-                        <span>Enviar Mensaje</span>
+                        <span data-i18n="contacto.enviar">Enviar Mensaje</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
                     </button>
 
@@ -260,12 +370,13 @@
         <button id="bubble-close">X</button>
     </div>
 
+    <script src="js/idioma.js"></script>
+    <script src="js/ajustes.js"></script>
     <script src="js/manchas.js"></script>
     <script src="assets/fonts/righteous.js"></script>
     <script src="js/letras.js"></script>
     <script src="js/skills.js"></script>
     <script src="js/about-me.js"></script>
-    <script src="js/carrusel.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="js/contacto.js"></script>
     <script src="js/paginas.js"></script>

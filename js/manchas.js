@@ -12,7 +12,9 @@ const SEPARACION = 12;   // espacio mínimo (px) entre las zonas de dos bolitas
 const VELOCIDAD = 1.5;     // qué tan rápido cambian de forma y de tamaño
 const DEFORMACION = 1.2;   // 0 = círculos perfectos, 1 = manchas normales, 1.5 = muy exageradas
 const RESPIRACION = 0.15; // cuánto crecen y se encogen (0.18 = 18% más grandes o más chicas)
-const COLOR = 'rgba(0, 0, 0, 1)';
+// El color sale del CSS (--mancha) porque cambia con el tema claro/oscuro
+const leerColor = () => getComputedStyle(document.documentElement).getPropertyValue('--mancha').trim() || '#000';
+let color = leerColor();
 
 const modoCompu = window.matchMedia('(min-width: 769px)');
 
@@ -136,7 +138,7 @@ function dibujarBolita(ctx, b, T)
         ctx.quadraticCurveTo(p[0], p[1], e[0], e[1]);
     }
     ctx.closePath();
-    ctx.fillStyle = COLOR;
+    ctx.fillStyle = color;
     ctx.fill();
 }
 
@@ -249,3 +251,10 @@ window.addEventListener('resize', () =>
     esperaResize = setTimeout(prepararEscenas, 200);
 });
 modoCompu.addEventListener('change', prepararEscenas);
+
+// Al cambiar de tema se repintan de una vez, en la misma forma que tenían
+document.addEventListener('temacambio', () => {
+    color = leerColor();
+    escenasActivas().forEach(e => dibujarEscena(e, tiempo));
+});
+

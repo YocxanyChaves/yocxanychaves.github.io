@@ -1,4 +1,4 @@
-let scene, camera, renderer, textMesh, controls;
+let scene, camera, renderer, textMesh, contorno, controls;
 
 let isDragging = false;
 let previousMousePosition = {
@@ -15,7 +15,7 @@ const myEmail = 'yoc2811@gmail.com';
 const copyMessage = document.getElementById('copy-message');
 
 // El correo solo se mueve y se dibuja cuando se ve:
-// - en compu, cuando Inicio está en pantalla y el carrusel no está girando
+// - en compu, cuando su página está en pantalla y el carrusel no está girando
 // - en teléfono, cuando el correo está dentro de la pantalla
 let correoVisible = true;
 new IntersectionObserver(entradas => {
@@ -52,7 +52,7 @@ function init() {
     // Fuente Righteous (assets/fonts/righteous.js), ya convertida al formato de three.js
     const font = new THREE.FontLoader().parse(window.FUENTE_RIGHTEOUS);
 
-    const geometry = new THREE.TextGeometry('yoc2811@gmail.com', {
+    const opciones = {
         font: font,
         size: 12,
         height: 5,
@@ -61,22 +61,27 @@ function init() {
         bevelThickness: 0.7,
         bevelSize: 0.4,
         bevelSegments: 4
-    });
+    };
+    const geometry = new THREE.TextGeometry(myEmail, opciones);
     geometry.center();
     geometry.computeBoundingBox();
     anchoTexto = geometry.boundingBox.max.x - geometry.boundingBox.min.x;
     ajustarCamara();
 
-    const material = new THREE.MeshStandardMaterial({
-        color: 0xfa4fee,
-        metalness: 1.0,
-        roughness: 0.4,
-        emissive: 0xd1d1d1,
-        emissiveIntensity: 0.3
-    });
+    const material = new THREE.MeshStandardMaterial({ metalness: 1.0, roughness: 0.4 });
 
     textMesh = new THREE.Mesh(geometry, material);
     scene.add(textMesh);
+
+    // Contorno rosado bebé, solo en el tema claro: así el correo se lee
+    // también cuando pasa por encima de una mancha vino
+    const geometriaContorno = new THREE.TextGeometry(myEmail, { ...opciones, bevelThickness: 1.6, bevelSize: 1.3 });
+    geometriaContorno.center();
+    contorno = new THREE.Mesh(geometriaContorno, new THREE.MeshBasicMaterial({ color: 0xf8c8dc, side: THREE.BackSide }));
+    textMesh.add(contorno);
+
+    ponerColores();
+    document.addEventListener('temacambio', ponerColores);
 
     if (controls) controls.target.copy(textMesh.position);
 
@@ -113,6 +118,14 @@ function init() {
     window.addEventListener('resize', onWindowResize);
 }
 
+function ponerColores() {
+    const claro = document.documentElement.dataset.tema === 'claro';
+    textMesh.material.color.setHex(claro ? 0xc2417c : 0xfa4fee);
+    textMesh.material.emissive.setHex(claro ? 0x8a1f4d : 0xd1d1d1);
+    textMesh.material.emissiveIntensity = claro ? 0.7 : 0.3;
+    contorno.visible = claro;
+}
+
 function onWindowResize() {
     const container = document.getElementById('canvas-texto-3d');
     if (container) {
@@ -142,7 +155,7 @@ function ajustarCamara() {
 
 function correoEnPantalla() {
     const p = window.paginas;
-    if (p && typeof p.activo === 'function' && p.activo()) return !p.girando() && p.actual() === 'inicio';
+    if (p && typeof p.activo === 'function' && p.activo()) return !p.girando() && p.actual() === 'presentacion';
     return correoVisible;
 }
 
